@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Self-Score: Read the Call</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #f2f2f7;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 2rem 1rem;
+    min-height: 100vh;
+  }
+
+  .phone-frame {
+    width: 100%;
+    max-width: 420px;
+    background: #ffffff;
+    border-radius: 44px;
+    overflow: hidden;
+    box-shadow: 0 4px 32px rgba(0,0,0,0.12);
+    display: flex;
+    flex-direction: column;
+    min-height: 700px;
+  }
+
+  .status-bar {
+    background: #1a1a1a;
+    padding: 14px 24px 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .status-time {
+    font-size: 15px;
+    font-weight: 600;
+    color: #ffffff;
+  }
+
+  .status-icons {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .status-icons span {
+    font-size: 13px;
+    color: #ffffff;
+  }
+
+  .call-header {
+    background: #1a1a1a;
+    padding: 12px 20px 20px;
+    text-align: center;
+  }
+
+  .call-label {
+    font-size: 13px;
+    color: #8e8e93;
+    margin-bottom: 4px;
+  }
+
+  .call-name {
+    font-size: 22px;
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 2px;
+  }
+
+  .call-meta {
+    font-size: 13px;
+    color: #8e8e93;
+  }
+
+  .progress-bar-container {
+    background: #1c1c1e;
+    padding: 10px 20px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .progress-dots {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .progress-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #3a3a3c;
+    cursor: pointer;
+    transition: background 0.2s;
+    flex-shrink: 0;
+  }
+
+  .progress-dot.seen {
+    background: #636366;
+    cursor: pointer;
+  }
+
+  .progress-dot.active {
+    background: #009FD9;
+  }
+
+  .progress-text {
+    font-size: 12px;
+    color: #636366;
+    text-align: center;
+  }
+
+  .messages-area {
+    height: 380px;
+    flex-shrink: 0;
+    padding: 16px 14px;
+    overflow-y: auto;
+    background: #f2f2f7;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    scroll-behavior: smooth;
+  }
+
+  .message-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .message-group.specialist {
+    align-items: flex-end;
+  }
+
+  .message-group.pro {
+    align-items: flex-start;
+  }
+
+  .speaker-label {
+    font-size: 11px;
+    font-weight: 500;
+    color: #8e8e93;
+    margin-bottom: 3px;
+    padding: 0 4px;
+  }
+
+  .bubble {
+    max-width: 78%;
+    padding: 10px 14px;
+    border-radius: 18px;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  .bubble.specialist {
+    background: #009FD9;
+    color: #ffffff;
+    border-bottom-right-radius: 4px;
+  }
+
+  .bubble.pro {
+    background: #e5e5ea;
+    color: #1a1a1a;
+    border-bottom-left-radius: 4px;
+  }
+
+  .end-screen {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1.5rem;
+    gap: 1rem;
+    text-align: center;
+    background: #f2f2f7;
+    flex: 1;
+  }
+
+  .end-screen.visible {
+    display: flex;
+  }
+
+  .end-icon {
+    font-size: 40px;
+    margin-bottom: 0.5rem;
+  }
+
+  .end-title {
+    font-size: 17px;
+    font-weight: 600;
+    color: #1a1a1a;
+  }
+
+  .end-subtitle {
+    font-size: 14px;
+    color: #6b7280;
+    line-height: 1.6;
+  }
+
+  .end-sections {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 0.5rem;
+  }
+
+  .section-btn {
+    background: #ffffff;
+    border: 0.5px solid #d1d5db;
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: #374151;
+    cursor: pointer;
+    text-align: left;
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    transition: background 0.15s;
+  }
+
+  .section-btn:hover {
+    background: #f9fafb;
+  }
+
+  .section-btn span {
+    color: #009FD9;
+    font-weight: 600;
+    margin-right: 6px;
+  }
+
+  .controls {
+    background: #ffffff;
+    border-top: 0.5px solid #e5e7eb;
+    padding: 14px 20px 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .btn-next {
+    flex: 1;
+    background: #009FD9;
+    color: #ffffff;
+    border: none;
+    border-radius: 22px;
+    padding: 13px 20px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    transition: opacity 0.15s;
+  }
+
+  .btn-next:hover { opacity: 0.9; }
+  .btn-next.replay { background: #1c1c1e; }
+
+  .btn-skip {
+    background: transparent;
+    color: #009FD9;
+    border: none;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    padding: 8px;
+    white-space: nowrap;
+  }
+
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+
+<div class="phone-frame">
+
+  <div class="status-bar">
+    <span class="status-time">9:41</span>
+    <div class="status-icons">
+      <span>●●●</span>
+      <span>WiFi</span>
+      <span>🔋</span>
+    </div>
+  </div>
+
+  <div class="call-header">
+    <p class="call-label">Pro Success call transcript</p>
+    <p class="call-name">Marcus T.</p>
+    <p class="call-meta">House cleaning · Bellevue, WA</p>
+  </div>
+
+  <div class="progress-bar-container">
+    <div class="progress-dots" id="progressDots"></div>
+    <p class="progress-text" id="progressText">Message 0 of 12</p>
+  </div>
+
+  <div class="messages-area" id="messagesArea"></div>
+
+  <div class="end-screen" id="endScreen">
+    <div class="end-icon">✓</div>
+    <p class="end-title">End of call</p>
+    <p class="end-subtitle">Review any section while completing the scoring activity in Compass.</p>
+    <div class="end-sections">
+      <button class="section-btn" onclick="jumpTo(0)"><span>1–3</span>Opening & pitch</button>
+      <button class="section-btn" onclick="jumpTo(3)"><span>4–6</span>Budget objection & Front Desk</button>
+      <button class="section-btn" onclick="jumpTo(6)"><span>7–9</span>Thumbtack Numbers</button>
+      <button class="section-btn" onclick="jumpTo(9)"><span>10–12</span>Credit criteria & close</button>
+    </div>
+  </div>
+
+  <div class="controls" id="controls">
+    <button class="btn-skip hidden" id="btnSkip" onclick="skipToEnd()">Skip to end</button>
+    <button class="btn-next" id="btnNext" onclick="nextMessage()">Start call</button>
+  </div>
+
+</div>
+
+<script>
+const messages = [
+  {
+    speaker: "specialist",
+    label: "Pro Success Specialist",
+    text: "Hi Marcus, this is Jordan with Thumbtack — I'm your dedicated Pro Success Specialist for the next 30 days. Before we get started, just letting you know this call is recorded for quality and training purposes."
+  },
+  {
+    speaker: "pro",
+    label: "Marcus",
+    text: "Oh okay, sure. Yeah I've been meaning to talk to someone — I signed up a couple weeks ago but I'm not really getting much traction."
+  },
+  {
+    speaker: "specialist",
+    label: "Pro Success Specialist",
+    text: "Totally understand. I looked at your account before calling and I can see some real opportunities here. I want to walk you through your profile, your budget settings, and a program that can get you a $100 credit. Sound good?"
+  },
+  {
+    speaker: "pro",
+    label: "Marcus",
+    text: "Yeah, that sounds good. I do want more jobs but I'm honestly a little nervous about spending more money on leads when I haven't been converting them."
+  },
+  {
+    speaker: "specialist",
+    label: "Pro Success Specialist",
+    text: "That makes sense. Here's what you need to know — your weekly budget directly controls how visible you are. Higher budget means more leads. I'd recommend bumping yours up to at least $150 a week."
+  },
+  {
+    speaker: "specialist",
+    label: "Pro Success Specialist",
+    text: "I'm also going to activate Front Desk for you — it's our automated lead response service. It replies to every new lead in under 2 minutes, 24/7. You get a completely free 2-month trial as part of the Success Program, and after that it's $60 a month if you want to keep it."
+  },
+  {
+    speaker: "pro",
+    label: "Marcus",
+    text: "Okay that's helpful. What about Thumbtack Numbers — I saw something about that when I set up the account but I wasn't sure what it meant."
+  },
+  {
+    speaker: "specialist",
+    label: "Pro Success Specialist",
+    text: "Good question. With Thumbtack Numbers, every lead you receive gets a dedicated Thumbtack phone number that never expires — so you can keep the connection with every customer over time. When you call or text that customer, they see a local number labeled Thumbtack on their end. Your personal number stays completely private."
+  },
+  {
+    speaker: "specialist",
+    label: "Pro Success Specialist",
+    text: "One important thing — if you have your personal phone number or email inside your saved message templates, that can affect your refund eligibility. Let's make sure those are clean."
+  },
+  {
+    speaker: "pro",
+    label: "Marcus",
+    text: "Got it. Okay. So what exactly do I need to do to qualify for that $100 credit?"
+  },
+  {
+    speaker: "specialist",
+    label: "Pro Success Specialist",
+    text: "Simple — just maintain a minimum weekly budget of $150 and keep your response time under 30 minutes for at least 80% of your leads over the next 30 days. Hit those two and Thumbtack will automatically add the $100 credit to your account."
+  },
+  {
+    speaker: "pro",
+    label: "Marcus",
+    text: "Okay, that sounds doable. I'll give it a shot."
+  }
+];
+
+let current = -1;
+const messagesArea = document.getElementById('messagesArea');
+const endScreen = document.getElementById('endScreen');
+const btnNext = document.getElementById('btnNext');
+const btnSkip = document.getElementById('btnSkip');
+const progressDots = document.getElementById('progressDots');
+const progressText = document.getElementById('progressText');
+
+function buildDots() {
+  progressDots.innerHTML = '';
+  messages.forEach((_, i) => {
+    const dot = document.createElement('div');
+    dot.className = 'progress-dot';
+    dot.id = 'dot-' + i;
+    dot.onclick = () => { if (i <= current) jumpTo(i); };
+    progressDots.appendChild(dot);
+  });
+}
+
+function updateDots() {
+  messages.forEach((_, i) => {
+    const dot = document.getElementById('dot-' + i);
+    if (i < current) dot.className = 'progress-dot seen';
+    else if (i === current) dot.className = 'progress-dot active';
+    else dot.className = 'progress-dot';
+  });
+  progressText.textContent = current < 0
+    ? 'Message 0 of ' + messages.length
+    : 'Message ' + (current + 1) + ' of ' + messages.length;
+}
+
+function renderMessage(index) {
+  const msg = messages[index];
+  const group = document.createElement('div');
+  group.className = 'message-group ' + msg.speaker;
+  group.id = 'msg-' + index;
+  const label = document.createElement('div');
+  label.className = 'speaker-label';
+  label.textContent = msg.label;
+  const bubble = document.createElement('div');
+  bubble.className = 'bubble ' + msg.speaker;
+  bubble.textContent = msg.text;
+  group.appendChild(label);
+  group.appendChild(bubble);
+  messagesArea.appendChild(group);
+  messagesArea.scrollTop = messagesArea.scrollHeight;
+}
+
+function nextMessage() {
+  if (current === -1) {
+    btnNext.textContent = 'Next';
+    btnSkip.classList.remove('hidden');
+  }
+  current++;
+  if (current < messages.length) {
+    renderMessage(current);
+    updateDots();
+    if (current === messages.length - 1) {
+      btnNext.textContent = 'End call';
+      btnSkip.classList.add('hidden');
+    }
+  } else {
+    showEndScreen();
+  }
+}
+
+function showEndScreen() {
+  messagesArea.classList.add('hidden');
+  endScreen.classList.add('visible');
+  btnNext.textContent = 'Replay';
+  btnNext.classList.add('replay');
+  btnNext.onclick = replay;
+  btnSkip.classList.add('hidden');
+  progressText.textContent = 'Call complete';
+  messages.forEach((_, i) => {
+    document.getElementById('dot-' + i).className = 'progress-dot seen';
+  });
+}
+
+function replay() {
+  current = -1;
+  messagesArea.innerHTML = '';
+  messagesArea.classList.remove('hidden');
+  endScreen.classList.remove('visible');
+  btnNext.textContent = 'Start call';
+  btnNext.classList.remove('replay');
+  btnNext.onclick = nextMessage;
+  btnSkip.classList.add('hidden');
+  updateDots();
+}
+
+function jumpTo(index) {
+  if (endScreen.classList.contains('visible')) {
+    endScreen.classList.remove('visible');
+    messagesArea.classList.remove('hidden');
+    btnNext.classList.remove('replay');
+    btnNext.onclick = nextMessage;
+  }
+  messagesArea.innerHTML = '';
+  current = index;
+  for (let i = 0; i <= index; i++) renderMessage(i);
+  updateDots();
+  btnSkip.classList.remove('hidden');
+  btnNext.textContent = current === messages.length - 1 ? 'End call' : 'Next';
+  messagesArea.scrollTop = messagesArea.scrollHeight;
+}
+
+function skipToEnd() {
+  messagesArea.innerHTML = '';
+  current = messages.length - 1;
+  messages.forEach((_, i) => renderMessage(i));
+  updateDots();
+  btnNext.textContent = 'End call';
+  btnSkip.classList.add('hidden');
+  messagesArea.scrollTop = messagesArea.scrollHeight;
+}
+
+buildDots();
+updateDots();
+</script>
+</body>
+</html>
