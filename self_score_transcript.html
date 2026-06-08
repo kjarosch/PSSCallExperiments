@@ -137,13 +137,8 @@
     gap: 4px;
   }
 
-  .message-group.specialist {
-    align-items: flex-end;
-  }
-
-  .message-group.pro {
-    align-items: flex-start;
-  }
+  .message-group.specialist { align-items: flex-end; }
+  .message-group.pro { align-items: flex-start; }
 
   .speaker-label {
     font-size: 11px;
@@ -185,14 +180,9 @@
     flex: 1;
   }
 
-  .end-screen.visible {
-    display: flex;
-  }
+  .end-screen.visible { display: flex; }
 
-  .end-icon {
-    font-size: 40px;
-    margin-bottom: 0.5rem;
-  }
+  .end-icon { font-size: 40px; margin-bottom: 0.5rem; }
 
   .end-title {
     font-size: 17px;
@@ -228,9 +218,7 @@
     transition: background 0.15s;
   }
 
-  .section-btn:hover {
-    background: #f9fafb;
-  }
+  .section-btn:hover { background: #f9fafb; }
 
   .section-btn span {
     color: #009FD9;
@@ -300,7 +288,7 @@
 
   <div class="progress-bar-container">
     <div class="progress-dots" id="progressDots"></div>
-    <p class="progress-text" id="progressText">Message 0 of 12</p>
+    <p class="progress-text" id="progressText">Message 0 of 14</p>
   </div>
 
   <div class="messages-area" id="messagesArea"></div>
@@ -313,7 +301,7 @@
       <button class="section-btn" onclick="jumpTo(0)"><span>1–3</span>Opening & pitch</button>
       <button class="section-btn" onclick="jumpTo(3)"><span>4–6</span>Budget objection & Front Desk</button>
       <button class="section-btn" onclick="jumpTo(6)"><span>7–9</span>Thumbtack Numbers</button>
-      <button class="section-btn" onclick="jumpTo(9)"><span>10–12</span>Credit criteria & close</button>
+      <button class="section-btn" onclick="jumpTo(9)"><span>10–14</span>Credit criteria & close</button>
     </div>
   </div>
 
@@ -329,62 +317,72 @@ const messages = [
   {
     speaker: "specialist",
     label: "Pro Success Specialist",
-    text: "Hi Marcus, this is Jordan with Thumbtack — I'm your dedicated Pro Success Specialist for the next 30 days. Before we get started, just letting you know this call is recorded for quality and training purposes."
+    text: "Hi Marcus, this is Jordan with Thumbtack — I'm your dedicated Pro Success Specialist for the next 30 days. Before we get started, just so you know this call is recorded for quality and training purposes."
   },
   {
     speaker: "pro",
     label: "Marcus",
-    text: "Oh okay, sure. Yeah I've been meaning to talk to someone — I signed up a couple weeks ago but I'm not really getting much traction."
+    text: "Oh okay, sure. Yeah I've been meaning to talk to someone — I signed up a couple weeks ago but I'm not getting much traction."
   },
   {
     speaker: "specialist",
     label: "Pro Success Specialist",
-    text: "Totally understand. I looked at your account before calling and I can see some real opportunities here. I want to walk you through your profile, your budget settings, and a program that can get you a $100 credit. Sound good?"
+    text: "Totally understand. I took a look at your account before calling and I can see some real opportunities. I want to walk you through your profile, your budget, and a program that can get you a $100 credit. Sound good?"
   },
   {
     speaker: "pro",
     label: "Marcus",
-    text: "Yeah, that sounds good. I do want more jobs but I'm honestly a little nervous about spending more money on leads when I haven't been converting them."
+    text: "Yeah, that sounds good. I do want more jobs but I'm a little nervous about spending more money on leads when I haven't been converting them."
   },
   {
     speaker: "specialist",
     label: "Pro Success Specialist",
-    text: "That makes sense. Here's what you need to know — your weekly budget directly controls how visible you are. Higher budget means more leads. I'd recommend bumping yours up to at least $150 a week."
+    text: "That makes sense. Here's what you need to know — your weekly budget directly controls your visibility. Higher budget means your profile shows up more often and you receive more leads. I'd recommend bumping yours up to at least $150 a week."
   },
   {
     speaker: "specialist",
     label: "Pro Success Specialist",
-    text: "I'm also going to activate Front Desk for you — it's our automated lead response service. It replies to every new lead in under 2 minutes, 24/7. You get a completely free 2-month trial as part of the Success Program, and after that it's $60 a month if you want to keep it."
+    text: "I'm also going to activate Front Desk for you — it's our automated lead response service. It replies to every new lead in under 2 minutes, 24/7. You get a completely free 2-month trial as part of the Success Program, and after that it's $60 a month if you want to keep it. No commitment."
   },
   {
     speaker: "pro",
     label: "Marcus",
-    text: "Okay that's helpful. What about Thumbtack Numbers — I saw something about that when I set up the account but I wasn't sure what it meant."
+    text: "Okay that's helpful. What about Thumbtack Numbers — I saw something about that when I set up my account."
   },
   {
     speaker: "specialist",
     label: "Pro Success Specialist",
-    text: "Good question. With Thumbtack Numbers, every lead you receive gets a dedicated Thumbtack phone number that never expires — so you can keep the connection with every customer over time. When you call or text that customer, they see a local number labeled Thumbtack on their end. Your personal number stays completely private."
+    text: "Good question. With Thumbtack Numbers, every lead you receive gets a dedicated Thumbtack phone number that never expires — so you can keep that connection with each customer over time. When you call or text that customer, they see a local number labeled Thumbtack on their end. Your personal number stays completely private."
   },
   {
     speaker: "specialist",
     label: "Pro Success Specialist",
-    text: "One important thing — if you have your personal phone number or email inside your saved message templates, that can affect your refund eligibility. Let's make sure those are clean."
+    text: "One important thing — if you have your personal phone number or email inside your saved message templates, that can affect your refund eligibility. So let's make sure those are clean."
   },
   {
     speaker: "pro",
     label: "Marcus",
-    text: "Got it. Okay. So what exactly do I need to do to qualify for that $100 credit?"
+    text: "Got it. Okay. So what do I need to do to get that $100 credit?"
   },
   {
     speaker: "specialist",
     label: "Pro Success Specialist",
-    text: "Simple — just maintain a minimum weekly budget of $150 and keep your response time under 30 minutes for at least 80% of your leads over the next 30 days. Hit those two and Thumbtack will automatically add the $100 credit to your account."
+    text: "To qualify, you just need to maintain a minimum weekly budget of $150 and keep your response time under 30 minutes for at least 80% of your leads — all over the next 30 days. Hit those two and Thumbtack will automatically add the $100 credit to your account."
   },
   {
     speaker: "pro",
     label: "Marcus",
-    text: "Okay, that sounds doable. I'll give it a shot."
+    text: "Only two things? That seems pretty doable. What happens after the 30 days?"
+  },
+  {
+    speaker: "specialist",
+    label: "Pro Success Specialist",
+    text: "Exactly — it's straightforward. After the 30 days Thumbtack automatically credits your account and you can use it toward future leads. And Front Desk keeps running through your full 2-month trial so you're covered either way."
+  },
+  {
+    speaker: "pro",
+    label: "Marcus",
+    text: "Okay, I'll give it a shot. Thanks for walking me through all of this."
   }
 ];
 
